@@ -1,0 +1,382 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+
+  height:100vh;
+  overflow:hidden;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+  radial-gradient(circle at center,
+  #170000,
+  #050505 70%);
+
+  font-family:'Cinzel', serif;
+
+  color:white;
+
+  position:relative;
+}
+
+/* RGB GLOW */
+
+body::before{
+
+  content:"";
+
+  position:absolute;
+
+  width:300%;
+  height:300%;
+
+  background:
+  radial-gradient(circle,
+  rgba(255,0,0,.18),
+  transparent 35%);
+
+  animation:rgbMove 12s linear infinite;
+}
+
+@keyframes rgbMove{
+
+  0%{
+    transform:
+    translate(-25%,-25%);
+  }
+
+  50%{
+    transform:
+    translate(-15%,-35%);
+  }
+
+  100%{
+    transform:
+    translate(-25%,-25%);
+  }
+}
+
+/* RAIN */
+
+body::after{
+
+  content:"";
+
+  position:absolute;
+  inset:0;
+
+  background-image:
+  linear-gradient(
+  transparent,
+  rgba(255,255,255,.15));
+
+  background-size:2px 45px;
+
+  animation:rain .28s linear infinite;
+
+  opacity:.18;
+}
+
+@keyframes rain{
+
+  from{
+    background-position:0 0;
+  }
+
+  to{
+    background-position:0 50px;
+  }
+}
+
+/* LIGHTNING */
+
+.flash{
+
+  position:absolute;
+  inset:0;
+
+  background:white;
+
+  opacity:0;
+
+  pointer-events:none;
+
+  animation:lightning 6s infinite;
+}
+
+@keyframes lightning{
+
+  0%,92%,100%{
+    opacity:0;
+  }
+
+  93%{
+    opacity:.3;
+  }
+
+  94%{
+    opacity:0;
+  }
+
+  95%{
+    opacity:.2;
+  }
+
+  96%{
+    opacity:0;
+  }
+}
+
+/* MAIN BOX */
+
+.container{
+
+  position:relative;
+  z-index:10;
+
+  width:90%;
+  max-width:850px;
+
+  text-align:center;
+
+  padding:70px;
+
+  background:
+  rgba(0,0,0,.35);
+
+  border:
+  1px solid rgba(255,0,0,.2);
+
+  border-radius:30px;
+
+  backdrop-filter:blur(12px);
+
+  box-shadow:
+  0 0 60px rgba(255,0,0,.18);
+
+  animation:appear 2s ease;
+}
+
+@keyframes appear{
+
+  from{
+
+    opacity:0;
+
+    transform:
+    scale(.9)
+    translateY(50px);
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:
+    scale(1)
+    translateY(0);
+  }
+}
+
+/* TITLE */
+
+.title{
+
+  font-size:110px;
+
+  letter-spacing:8px;
+
+  color:#c00000;
+
+  text-shadow:
+  0 0 10px red,
+  0 0 30px red,
+  0 0 60px darkred,
+  0 0 100px red;
+
+  animation:titlePulse 2s infinite;
+}
+
+@keyframes titlePulse{
+
+  0%,100%{
+
+    transform:scale(1);
+
+    text-shadow:
+    0 0 10px red,
+    0 0 30px red,
+    0 0 60px darkred;
+  }
+
+  50%{
+
+    transform:scale(1.02);
+
+    text-shadow:
+    0 0 20px red,
+    0 0 60px red,
+    0 0 120px red;
+  }
+}
+
+/* TEXT */
+
+.typing{
+
+  margin-top:25px;
+
+  font-size:24px;
+
+  color:#cccccc;
+
+  letter-spacing:2px;
+
+  min-height:40px;
+}
+
+/* INPUT */
+
+input{
+
+  width:380px;
+
+  padding:18px;
+
+  margin-top:30px;
+
+  background:#0d0d0d;
+
+  border:1px solid #5c0000;
+
+  color:white;
+
+  font-size:18px;
+
+  outline:none;
+
+  transition:.4s;
+}
+
+input:focus{
+
+  border-color:red;
+
+  box-shadow:
+  0 0 25px red;
+}
+
+/* BUTTON */
+
+button{
+
+  margin-top:35px;
+
+  padding:18px 35px;
+
+  background:#5e0000;
+
+  border:none;
+
+  color:white;
+
+  font-size:18px;
+
+  letter-spacing:2px;
+
+  transition:.4s;
+
+  cursor:pointer;
+}
+
+button:hover{
+
+  background:red;
+
+  transform:scale(1.08);
+
+  box-shadow:
+  0 0 30px red,
+  0 0 60px darkred;
+}
+
+/* FINAL TEXT */
+
+#finalText{
+
+  margin-top:40px;
+
+  color:red;
+
+  font-size:34px;
+
+  line-height:1.8;
+
+  text-shadow:
+  0 0 10px red,
+  0 0 25px darkred;
+
+  animation:flicker 1.5s infinite;
+}
+
+@keyframes flicker{
+
+  0%,100%{
+    opacity:1;
+  }
+
+  50%{
+    opacity:.82;
+  }
+}
+
+/* FOOTER */
+
+.footer{
+
+  position:absolute;
+
+  bottom:20px;
+
+  left:50%;
+
+  transform:translateX(-50%);
+
+  color:#888;
+
+  font-size:15px;
+
+  letter-spacing:3px;
+
+  z-index:20;
+
+  text-shadow:
+  0 0 10px red;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .title{
+    font-size:60px;
+  }
+
+  input{
+    width:100%;
+  }
+
+  .container{
+    padding:40px;
+  }
+
+  #finalText{
+    font-size:24px;
+  }
+}
